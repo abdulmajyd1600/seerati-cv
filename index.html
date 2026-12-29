@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سيرتي — صانع السيرة الذاتية الاحترافية مجاناً | Free CV Builder</title>
+  <meta name="description" content="أنشئ سيرة ذاتية احترافية بالعربية أو الإنجليزية خلال دقائق وحمّلها كملف PDF فوري متوافق مع أنظمة التوظيف ATS، مجاناً وبدون تسجيل." />
+  <meta name="keywords" content="صانع سيرة ذاتية, إنشاء CV مجاني, تحميل سيرة ذاتية PDF, سيرة ذاتية احترافية, ATS CV builder, Arabic resume maker" />
+  <meta property="og:title" content="سيرتي — صانع السيرة الذاتية الاحترافية مجاناً" />
+  <meta property="og:description" content="قوالب احترافية متوافقة مع أنظمة التوظيف (ATS) بالعربية والإنجليزية مع تحميل PDF فوري وخصوصية كاملة." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c4a'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ECV%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "سيرتي — Seerati CV Builder",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": ["ar", "en"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SAR"
+    },
+    "description": "Free bilingual Arabic and English CV builder with instant A4 PDF export."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CV</div>
+        <div class="brand-text">
+          <h1 id="app-title">سيرتي — صانع السيرة الذاتية</h1>
+          <p id="app-subtitle">احترافي · عربي وإنجليزي · PDF فوري بدون تسجيل</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="save-status" class="save-badge" aria-live="polite">محفوظ تلقائياً</span>
+        <button id="lang-toggle-btn" type="button" class="btn" aria-label="Switch language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="lang-toggle-label">English</span>
+        </button>
+        <button id="copy-text-btn" type="button" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-i18n="copyText">نسخ كنص</span>
+        </button>
+        <button id="download-pdf-btn" type="button" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="downloadPdf">تحميل PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-switch">
+    <div class="segmented" role="tablist" aria-label="View mode">
+      <button id="mobile-editor-btn" type="button" class="active" role="tab" aria-selected="true" data-i18n="tabEdit">تعديل البيانات</button>
+      <button id="mobile-preview-btn" type="button" role="tab" aria-selected="false" data-i18n="tabPreview">معاينة السيرة</button>
+    </div>
+  </div>
+
+  <main id="workspace" class="workspace" data-mobile-view="editor">
+    <section class="editor-pane" aria-label="CV Editor">
+      <div class="toolbar-card">
+        <div>
+          <div class="toolbar-row" style="margin-bottom: 8px;">
+            <span class="toolbar-label" data-i18n="templateLabel">القالب</span>
+            <div class="swatches" id="accent-swatches" role="radiogroup" aria-label="Accent color">
+              <button type="button" class="swatch active" data-accent="navy" style="background:#1e3a5f" aria-label="Navy"></button>
+              <button type="button" class="swatch" data-accent="emerald" style="background:#0f5c4a" aria-label="Emerald"></button>
+              <button type="button" class="swatch" data-accent="charcoal" style="background:#1f2937" aria-label="Charcoal"></button>
+              <button type="button" class="swatch" data-accent="burgundy" style="background:#6b2737" aria-label="Burgundy"></button>
+              <button type="button" class="swatch" data-accent="royal" style="background:#1d4ed8" aria-label="Royal Blue"></button>
+            </div>
+          </div>
+          <div class="template-pills" id="template-pills" role="radiogroup" aria-label="Template">
+            <button type="button" class="template-pill active" data-template="classic" data-i18n="tplClassic">كلاسيكي ATS</button>
+            <button type="button" class="template-pill" data-template="modern" data-i18n="tplModern">عصري جانبي</button>
+            <button type="button" class="template-pill" data-template="minimal" data-i18n="tplMinimal">بسيط أنيق</button>
+          </div>
+        </div>
+
+        <div class="utility-strip">
+          <button id="load-sample-btn" type="button" class="btn btn-sm" data-i18n="loadSample">تعبئة مثال جاهز</button>
+          <button id="export-json-btn" type="button" class="btn btn-sm" data-i18n="exportBackup">حفظ نسخة JSON</button>
+          <label class="btn btn-sm" for="import-json-input" style="cursor:pointer;">
+            <span data-i18n="importBackup">استيراد JSON</span>
+          </label>
+          <input id="import-json-input" type="file" accept=".json,application/json" class="sr-only" />
+          <button id="reset-all-btn" type="button" class="btn btn-sm btn-ghost" data-i18n="clearAll">مسح الكل</button>
+        </div>
+      </div>
+
+      <nav class="section-tabs" id="section-tabs" aria-label="CV Sections">
+        <button type="button" class="section-tab active" data-section="personal" data-i18n="secPersonal">البيانات</button>
+        <button type="button" class="section-tab" data-section="summary" data-i18n="secSummary">النبذة</button>
+        <button type="button" class="section-tab" data-section="experience" data-i18n="secExperience">الخبرات</button>
+        <button type="button" class="section-tab" data-section="education" data-i18n="secEducation">التعليم</button>
+        <button type="button" class="section-tab" data-section="skills" data-i18n="secSkills">المهارات</button>
+        <button type="button" class="section-tab" data-section="projects" data-i18n="secProjects">المشاريع والشهادات</button>
+      </nav>
+
+      <div id="editor-panel" class="panel-card"></div>
+    </section>
+
+    <section class="preview-pane" aria-label="CV Live Preview">
+      <div class="preview-bar">
+        <div class="preview-meta">
+          <strong data-i18n="livePreview">معاينة A4 مباشرة</strong>
+          <span id="completion-text"></span>
+        </div>
+        <div class="preview-controls">
+          <span class="toolbar-label" data-i18n="cvDirLabel">اتجاه السيرة:</span>
+          <div class="dir-toggle" role="group" aria-label="CV content direction">
+            <button id="cv-dir-ar" type="button" class="active">عربي RTL</button>
+            <button id="cv-dir-en" type="button">EN LTR</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-stage" id="paper-stage">
+        <div class="cv-scale-box" id="cv-scale-box">
+          <article id="cv-paper" class="cv-paper tpl-classic" dir="rtl" aria-label="Resume Preview"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="privacyNote">جميع بياناتك تُحفظ محلياً في متصفحك فقط ولا تُرسل لأي خادم.</span>
+    <span data-i18n="printTip">للحصول على أفضل PDF: اختر «حفظ بتنسيق PDF» وأوقف الرؤوس والتذييلات في نافذة الطباعة.</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
